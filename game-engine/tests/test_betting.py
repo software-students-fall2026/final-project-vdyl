@@ -107,3 +107,39 @@ def test_short_all_in_raise_allowed():
     rnd.act("a", "raise", 50)
     assert rnd.act("b", "raise", 70) == ("raise", 70)
     assert rnd.min_raise == 50
+
+def test_options_facing_bet():
+    rnd, _ = new_round()
+    rnd.act("a", "raise", 50)
+    assert rnd.options("b") == {
+        "to_call": 50,
+        "can_check": False,
+        "can_raise": True,
+        "min_raise_to": 100,
+        "max_raise_to": 1000,
+    }
+
+
+def test_options_unopened():
+    rnd, _ = new_round()
+    opts = rnd.options("a")
+    assert opts["can_check"]
+    assert opts["min_raise_to"] == 20
+
+
+def test_cannot_raise_when_everyone_else_all_in():
+    rnd, _ = new_round(order=("a", "b"))
+    rnd.act("a", "raise", 1000)
+    opts = rnd.options("b")
+    assert opts["to_call"] == 1000
+    assert not opts["can_raise"]
+    assert opts["max_raise_to"] == 0
+
+
+def test_short_stack_cannot_raise():
+    rnd, stacks = new_round()
+    stacks["b"] = 40
+    rnd.act("a", "raise", 50)
+    opts = rnd.options("b")
+    assert opts["to_call"] == 40
+    assert not opts["can_raise"]
