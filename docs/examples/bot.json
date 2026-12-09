@@ -1,0 +1,14 @@
+{
+    "name": "Calling Station",
+    "owner": "veer",
+    "sliders": {
+      "tightness": 0.2,
+      "aggression": 0.1,
+      "bluff": 0.0,
+      "bet_size": 0.3,
+      "stubbornness": 0.9,
+      "tilt": 0.4,
+      "position": 0.5,
+      "adapt": 0.1
+    }
+  }
