@@ -36,11 +36,29 @@ class BettingRound:
             if not owed:
                 raise ValueError("nothing to call")
             added = self._pay(player, owed)
+        elif action == "raise":
+            return self._raise(player, raise_to)
         else:
             raise ValueError(f"unknown action: {action}")
         self.to_act.pop(0)
         return action, added
 
+    def _raise(self, player, raise_to):
+        all_in_to = self.bets[player] + self.stacks[player]
+        raise_to = min(raise_to, all_in_to)
+        if raise_to <= self.current_bet:
+            raise ValueError("raise must be above the current bet")
+        if raise_to < self.current_bet + self.min_raise and raise_to < all_in_to:
+            raise ValueError(f"minimum raise is to {self.current_bet + self.min_raise}")
+        name = "bet" if self.current_bet == 0 else "raise"
+        self.min_raise = max(self.min_raise, raise_to - self.current_bet)
+        self.current_bet = raise_to
+        added = self._pay(player, raise_to - self.bets[player])
+        seat = self.order.index(player)
+        after = self.order[seat + 1:] + self.order[:seat]
+        self.to_act = [p for p in after if p not in self.folded and self.stacks[p] > 0]
+        return name, added
+        
     def _pay(self, player, amount):
         self.stacks[player] -= amount
         self.bets[player] += amount

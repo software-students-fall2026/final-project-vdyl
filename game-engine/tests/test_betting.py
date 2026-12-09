@@ -69,3 +69,41 @@ def test_unknown_action():
     rnd, _ = new_round()
     with pytest.raises(ValueError, match="unknown action"):
         rnd.act("a", "shove")
+def test_bet_then_raise_reopens_action():
+    rnd, _ = new_round()
+    assert rnd.act("a", "raise", 50) == ("bet", 50)
+    assert rnd.act("b", "raise", 150) == ("raise", 150)
+    assert rnd.act("c", "call") == ("call", 150)
+    assert rnd.next_player() == "a"
+    assert rnd.act("a", "call") == ("call", 100)
+    assert rnd.next_player() is None
+
+
+def test_raise_below_minimum_rejected():
+    rnd, _ = new_round()
+    rnd.act("a", "raise", 50)
+    with pytest.raises(ValueError, match="minimum raise is to 100"):
+        rnd.act("b", "raise", 80)
+
+
+def test_raise_must_beat_current_bet():
+    rnd, _ = preflop()
+    with pytest.raises(ValueError, match="above the current bet"):
+        rnd.act("c", "raise", 20)
+
+
+def test_raise_capped_at_stack_is_all_in():
+    rnd, stacks = new_round()
+    assert rnd.act("a", "raise", 5000) == ("bet", 1000)
+    assert stacks["a"] == 0
+    rnd.act("b", "call")
+    rnd.act("c", "fold")
+    assert rnd.next_player() is None
+
+
+def test_short_all_in_raise_allowed():
+    rnd, stacks = new_round()
+    stacks["b"] = 70
+    rnd.act("a", "raise", 50)
+    assert rnd.act("b", "raise", 70) == ("raise", 70)
+    assert rnd.min_raise == 50
