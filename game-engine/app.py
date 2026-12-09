@@ -1,0 +1,25 @@
+from flask import Flask, jsonify, request
+
+from engine.validate import ValidationError, validate_play_request
+
+
+def create_app():
+    app = Flask(__name__)
+
+    @app.get("/health")
+    def health():
+        return jsonify(status="ok")
+
+    @app.post("/play")
+    def play():
+        try:
+            req = validate_play_request(request.get_json(silent=True))
+        except ValidationError as err:
+            return jsonify(error=str(err)), 400
+        results = [{"bot_id": bot["id"], "net_chips": 0, "hands_won": 0} for bot in req["bots"]]
+        return jsonify(seed=req["seed"], hands_played=req["hands"], results=results, histories=[])
+
+    return app
+
+
+app = create_app()
