@@ -29,3 +29,32 @@ Slider keys:
 
 Example: [examples/bot.json](examples/bot.json)
 
+## Game engine API
+
+### GET /health
+`200 {"status": "ok"}`
+
+### POST /play
+Plays `hands` hands of no-limit hold'em with one table of bots. Stacks reset to `starting_stack` every hand, so there are no side pots. Small blind is `big_blind / 2`. The button moves one seat each hand. The same request with the same seed always gives the same response.
+
+Request:
+| field | type | rules |
+|---|---|---|
+| bots | list of `{id, sliders}` | 2-6 bots, unique ids |
+| hands | int | 1-10000 |
+| seed | int | required |
+| starting_stack | int | default 1000 |
+| big_blind | int | even, default 20 |
+| history_sample | int | 0 to `hands`, default 0; how many hand histories to return, starting from the first |
+
+Response `200`:
+| field | type | notes |
+|---|---|---|
+| seed | int | echoed back |
+| hands_played | int | |
+| results | list of `{bot_id, net_chips, hands_won}` | net_chips across all bots sums to 0 |
+| histories | list of hand histories | first `history_sample` hands |
+
+Invalid request: `400 {"error": "<message>"}`
+
+Examples: [examples/play-request.json](examples/play-request.json), [examples/play-response.json](examples/play-response.json)

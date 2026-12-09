@@ -1,0 +1,12 @@
+{
+    "bots": [
+      {"id": "b1", "sliders": {"tightness": 0.7, "aggression": 0.8, "bluff": 0.3, "bet_size": 0.6, "stubbornness": 0.4, "tilt": 0.2, "position": 0.6, "adapt": 0.5}},
+      {"id": "b2", "sliders": {"tightness": 0.9, "aggression": 0.2, "bluff": 0.0, "bet_size": 0.4, "stubbornness": 0.2, "tilt": 0.0, "position": 0.3, "adapt": 0.2}},
+      {"id": "b3", "sliders": {"tightness": 0.4, "aggression": 0.3, "bluff": 0.1, "bet_size": 0.5, "stubbornness": 0.8, "tilt": 0.5, "position": 0.5, "adapt": 0.4}}
+    ],
+    "hands": 200,
+    "seed": 42,
+    "starting_stack": 1000,
+    "big_blind": 20,
+    "history_sample": 1
+  }
