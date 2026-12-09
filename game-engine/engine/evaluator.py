@@ -60,3 +60,8 @@ def best_hand(cards):
 
 def hand_name(score):
     return HAND_NAMES[score[0]]
+
+def find_winners(hole_cards, board):
+    scores = {bot_id: best_hand(hole + board) for bot_id, hole in hole_cards.items()}
+    top = max(scores.values())
+    return [bot_id for bot_id, score in scores.items() if score == top], top

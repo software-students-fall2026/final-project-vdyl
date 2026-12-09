@@ -1,7 +1,6 @@
 import pytest
 
-from engine.evaluator import best_hand, hand_name, score_five
-
+from engine.evaluator import best_hand, find_winners, hand_name, score_five
 @pytest.mark.parametrize(
     "cards, expected",
     [
@@ -49,3 +48,20 @@ def test_board_can_play():
 def test_best_hand_needs_five_to_seven_cards():
     with pytest.raises(ValueError):
         best_hand(["As", "Kd", "Qh", "Jc"])
+
+def test_find_winners_single():
+    winners, score = find_winners(
+        {"b1": ["As", "Ad"], "b2": ["Kc", "Kd"]},
+        ["2h", "7s", "9c", "Jd", "3h"],
+    )
+    assert winners == ["b1"]
+    assert hand_name(score) == "pair"
+
+
+def test_find_winners_split_pot():
+    winners, score = find_winners(
+        {"b1": ["2c", "3d"], "b2": ["4c", "5d"]},
+        ["Ts", "Js", "Qs", "Ks", "As"],
+    )
+    assert winners == ["b1", "b2"]
+    assert score == (8, 14)
