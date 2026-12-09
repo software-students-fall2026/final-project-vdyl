@@ -1,7 +1,6 @@
 import pytest
 
-from engine.evaluator import score_five
-
+from engine.evaluator import best_hand, hand_name, score_five
 
 @pytest.mark.parametrize(
     "cards, expected",
@@ -33,3 +32,20 @@ def test_kicker_breaks_tie():
 
 def test_wheel_is_lowest_straight():
     assert score_five(["2s", "3h", "4d", "5c", "6s"]) > score_five(["As", "2h", "3d", "4c", "5s"])
+
+def test_best_hand_finds_royal_flush_in_seven():
+    assert best_hand(["Ah", "Kh", "Qh", "Jh", "Th", "2c", "3d"]) == (8, 14)
+
+
+def test_best_hand_prefers_flush_over_straight():
+    score = best_hand(["2h", "3h", "4h", "5c", "6h", "9h", "Kd"])
+    assert hand_name(score) == "flush"
+
+
+def test_board_can_play():
+    assert best_hand(["2c", "3d", "Ts", "Js", "Qs", "Ks", "As"]) == (8, 14)
+
+
+def test_best_hand_needs_five_to_seven_cards():
+    with pytest.raises(ValueError):
+        best_hand(["As", "Kd", "Qh", "Jc"])

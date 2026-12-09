@@ -1,7 +1,19 @@
 from collections import Counter
+from itertools import combinations
 
 from engine.cards import rank_value, suit_of
 
+HAND_NAMES = (
+    "high card",
+    "pair",
+    "two pair",
+    "three of a kind",
+    "straight",
+    "flush",
+    "full house",
+    "four of a kind",
+    "straight flush",
+)
 
 def _straight_high(values):
     unique = sorted(set(values), reverse=True)
@@ -39,3 +51,12 @@ def score_five(cards):
     if shape == [2, 1, 1, 1]:
         return (1, *ordered)
     return (0, *values)
+
+def best_hand(cards):
+    if not 5 <= len(cards) <= 7:
+        raise ValueError("need 5 to 7 cards")
+    return max(score_five(combo) for combo in combinations(cards, 5))
+
+
+def hand_name(score):
+    return HAND_NAMES[score[0]]
