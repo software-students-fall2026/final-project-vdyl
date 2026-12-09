@@ -58,3 +58,27 @@ Response `200`:
 Invalid request: `400 {"error": "<message>"}`
 
 Examples: [examples/play-request.json](examples/play-request.json), [examples/play-response.json](examples/play-response.json)
+
+## Hand history
+| field | type | notes |
+|---|---|---|
+| hand_no | int | 1-based |
+| button | string | bot_id on the button |
+| hole_cards | object | bot_id -> two cards |
+| board | list | 0-5 cards, only streets that were dealt |
+| actions | list | in order, see below |
+| winners | list of `{bot_id, amount, hand}` | amount is chips taken from the pot; hand is the category name, or null if everyone else folded |
+
+Action:
+| field | type | notes |
+|---|---|---|
+| street | string | preflop, flop, turn, river |
+| bot_id | string | |
+| action | string | small_blind, big_blind, fold, check, call, bet, raise |
+| amount | int | chips added by this action (0 for fold/check) |
+| reason | string | short explanation from the bot's decision; empty for blinds |
+
+Hand categories: high card, pair, two pair, three of a kind, straight, flush, full house, four of a kind, straight flush.
+On a split pot, each winner gets an equal share and any odd chip goes to the first winner left of the button.
+
+Example: [examples/hand-history.json](examples/hand-history.json)
