@@ -82,3 +82,20 @@ Hand categories: high card, pair, two pair, three of a kind, straight, flush, fu
 On a split pot, each winner gets an equal share and any odd chip goes to the first winner left of the button.
 
 Example: [examples/hand-history.json](examples/hand-history.json)
+
+## MongoDB
+Database `poker_arena`.
+
+| collection | fields |
+|---|---|
+| bots | `_id, name, owner, sliders, created_at` |
+| tournaments | `_id, status, bot_ids, hands_per_match, seed, created_at, started_at, finished_at, error` |
+| matches | `_id, tournament_id, bot_ids, seed, hands_played, results, created_at` |
+| hands | `_id, match_id, hand_no, button, hole_cards, board, actions, winners` |
+| ratings | `_id (bot_id), elo, matches_played, updated_at` |
+
+- `tournaments` is the job queue. web inserts `status: "queued"`, the arena claims one with `find_one_and_update` to `running` and sets it to `done` or `failed` (with `error`).
+- The arena plays a round robin: one `/play` call per pair of bots, with match seed = tournament seed + pair index.
+- `results` in matches uses the `/play` result format. `hands` stores the returned histories.
+- Elo starts at 1200, K = 32, updated after each match from the sign of net_chips.
+- Ids in API calls are `str(ObjectId)`.
