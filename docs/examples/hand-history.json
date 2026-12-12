@@ -1,0 +1,22 @@
+{
+    "hand_no": 1,
+    "button": "b1",
+    "hole_cards": {"b1": ["Ah", "Kd"], "b2": ["9c", "4d"], "b3": ["7s", "7h"]},
+    "board": ["Ks", "7d", "2c", "9h", "3s"],
+    "actions": [
+      {"street": "preflop", "bot_id": "b2", "action": "small_blind", "amount": 10, "reason": ""},
+      {"street": "preflop", "bot_id": "b3", "action": "big_blind", "amount": 20, "reason": ""},
+      {"street": "preflop", "bot_id": "b1", "action": "raise", "amount": 60, "reason": "strong hand on the button"},
+      {"street": "preflop", "bot_id": "b2", "action": "fold", "amount": 0, "reason": "weak hand, out of position"},
+      {"street": "preflop", "bot_id": "b3", "action": "call", "amount": 40, "reason": "pocket pair, good price"},
+      {"street": "flop", "bot_id": "b3", "action": "check", "amount": 0, "reason": "slow playing a set"},
+      {"street": "flop", "bot_id": "b1", "action": "bet", "amount": 80, "reason": "top pair, top kicker"},
+      {"street": "flop", "bot_id": "b3", "action": "call", "amount": 80, "reason": "slow playing a set"},
+      {"street": "turn", "bot_id": "b3", "action": "check", "amount": 0, "reason": "low aggression"},
+      {"street": "turn", "bot_id": "b1", "action": "check", "amount": 0, "reason": "pot control"},
+      {"street": "river", "bot_id": "b3", "action": "check", "amount": 0, "reason": "low aggression"},
+      {"street": "river", "bot_id": "b1", "action": "bet", "amount": 150, "reason": "value bet top pair"},
+      {"street": "river", "bot_id": "b3", "action": "call", "amount": 150, "reason": "equity 0.95"}
+    ],
+    "winners": [{"bot_id": "b3", "amount": 590, "hand": "three of a kind"}]
+  }

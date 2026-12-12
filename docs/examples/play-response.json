@@ -1,0 +1,10 @@
+{
+    "seed": 42,
+    "hands_played": 200,
+    "results": [
+      {"bot_id": "b1", "net_chips": 1240, "hands_won": 81},
+      {"bot_id": "b2", "net_chips": -910, "hands_won": 47},
+      {"bot_id": "b3", "net_chips": -330, "hands_won": 72}
+    ],
+    "histories": [ "...paste hand-history.json here..." ]
+  }
