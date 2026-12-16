@@ -36,6 +36,8 @@ For local development, run `docker compose up --watch`. This will watch for code
 
 Port 80 will now serve the frontend. You can edit `docker-compose.yaml` to change the port.
 
+No starter data is required. There are 6 default bots that autopopulate on startup. Optionally, you can add some sample matches and replays using `docker compose exec web python -m results.demo_data`, followed by `docker compose restart web`. Be aware that doing so will wipe existing bots, tournaments, matches, and ratings.
+
 ## Subsystem 1: Game engine
 
 Plays no-limit Texas hold'em between bots and returns the results. A bot is just eight sliders (see [contracts](docs/contracts.md#bot)); the engine turns them into decisions, plays the hands, and reports chips won and how each bot played.
