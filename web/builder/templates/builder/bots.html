@@ -2,9 +2,17 @@
 {% block content %}
 <section class="rs-page">
   <div class="rs-hero">
-    <h1>Community Bots</h1>
-    <p>View every bot, ranked. New bots start at 1200 Elo.</p>
+    {% if mine %}
+    <h1>My bots</h1>
+    <p>Bots you have built. New bots start at 1200 Elo.</p>
+    {% else %}
+    <h1>Community bots</h1>
+    <p>Every bot players have built. New bots start at 1200 Elo.</p>
+    {% endif %}
     <a class="rs-button" href="{{ url_for('builder.new_bot') }}">Build a bot</a>
+    {% if not mine and session.user %}
+    <a class="rs-button" href="{{ url_for('builder.my_bots') }}">My bots</a>
+    {% endif %}
   </div>
   {% if rows %}
   <table class="rs-table">
