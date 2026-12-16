@@ -5,15 +5,16 @@
     <section class="rs-page">
         <div class="rs-hero">
             <h1>Tournaments</h1>
-            <p>Round robins queued for the arena, newest first.</p>
+            <p>Tournaments queued for the arena, newest first.</p>
             <a class="rs-button" href="{{ url_for('tournaments.new') }}">New tournament</a>
         </div>
         {% if tournaments %}
             <table class="rs-table">
-                <tr><th>Created</th><th>Bots</th><th class="rs-num">Hands</th><th>Status</th><th></th></tr>
+                <tr><th>Created</th><th>Format</th><th>Bots</th><th class="rs-num">Hands</th><th>Status</th><th></th></tr>
                 {% for t in tournaments %}
                     <tr>
                         <td>{{ t.created_at.strftime("%b %d, %H:%M") }}</td>
+                        <td>{{ "One table" if t.format == "table" else "Round robin" }}</td>
                         <td>{% for bot_id in t.bot_ids %}{{ names.get(bot_id, "deleted bot") }}{% if not loop.last %}, {% endif %}{% endfor %}</td>
                         <td class="rs-num">{{ t.hands_per_match }}</td>
                         <td>{{ t.status }}{% if t.error %} <span class="rs-down">{{ t.error }}</span>{% endif %}</td>

@@ -6,6 +6,7 @@ from app import create_app
 from tournaments.store import (
     DEFAULT_HANDS,
     MAX_BOTS,
+    MAX_TABLE,
     TournamentError,
     create_tournament,
     parse_hands,
@@ -145,3 +146,33 @@ def test_list_tournaments(client, db, bot_ids):
 
 def test_list_tournaments_empty(client):
     assert b"No tournaments yet." in client.get("/tournaments").data
+
+def test_default_format_is_round_robin(db, bot_ids):
+    create_tournament(db, bot_ids)
+    assert db.tournaments.find_one()["format"] == "round_robin"
+
+
+def test_table_format_is_saved(db, bot_ids):
+    create_tournament(db, bot_ids, fmt="table")
+    assert db.tournaments.find_one()["format"] == "table"
+
+
+def test_table_holds_at_most_six_bots(db):
+    result = db.bots.insert_many([{"name": str(n)} for n in range(MAX_TABLE + 1)])
+    ids = [str(bot_id) for bot_id in result.inserted_ids]
+    with pytest.raises(TournamentError, match="pick 2-6"):
+        create_tournament(db, ids, fmt="table")
+    create_tournament(db, ids)
+    assert db.tournaments.count_documents({}) == 1
+
+
+def test_unknown_format_is_rejected(db, bot_ids):
+    with pytest.raises(TournamentError, match="unknown format"):
+        create_tournament(db, bot_ids, fmt="chaos")
+
+
+def test_start_table_tournament(client, db, bot_ids):
+    log_in(client)
+    client.post("/tournaments/new", data={"bot_ids": bot_ids, "hands_per_match": "50", "format": "table"})
+    assert db.tournaments.find_one()["format"] == "table"
+    assert b"One table" in client.get("/tournaments").data

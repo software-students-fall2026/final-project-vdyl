@@ -169,3 +169,22 @@ def test_match_and_replay_pages_show_arena_matches(db, web):
     match_id = str(db.matches.find_one()["_id"])
     assert web.get(f"/matches/{match_id}").status_code == 200
     assert web.get(f"/matches/{match_id}/hands/1").status_code == 200
+
+def test_six_bot_table_is_played_through_the_real_engine(db):
+    bot_ids = add_bots(db, 6)
+    doc = {
+        "status": "queued",
+        "format": "table",
+        "bot_ids": bot_ids,
+        "hands_per_match": HANDS,
+        "seed": 7,
+        "created_at": datetime.now(timezone.utc),
+    }
+    tournament_id = db.tournaments.insert_one(doc).inserted_id
+    run_next(db)
+    assert db.tournaments.find_one({"_id": tournament_id})["status"] == "done"
+    match = db.matches.find_one({"tournament_id": str(tournament_id)})
+    assert match["bot_ids"] == bot_ids
+    assert sum(result["net_chips"] for result in match["results"]) == 0
+    assert len(db.hands.find_one({"match_id": str(match["_id"])})["hole_cards"]) == 6
+    assert db.ratings.count_documents({}) == 6

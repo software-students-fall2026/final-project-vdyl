@@ -158,3 +158,35 @@ def test_engine_error_stops_the_tournament(db, monkeypatch):
         run_tournament(db, make_job(add_bots(db, 2)))
     assert db.matches.count_documents({}) == 0
     assert db.ratings.count_documents({}) == 0
+
+def table_engine(monkeypatch, chips):
+    calls = []
+
+    def play(body, url=None):
+        calls.append({"body": body, "url": url})
+        return {
+            "seed": body["seed"],
+            "hands_played": body["hands"],
+            "results": [{"bot_id": bot["id"], "net_chips": chips[n]} for n, bot in enumerate(body["bots"])],
+            "histories": [],
+        }
+
+    monkeypatch.setattr(tournament, "play", play)
+    return calls
+
+
+def test_table_format_plays_one_match_with_every_bot(db, monkeypatch):
+    calls = table_engine(monkeypatch, [300, 0, -300])
+    bot_ids = add_bots(db, 3)
+    assert len(run_tournament(db, dict(make_job(bot_ids), format="table"))) == 1
+    assert [bot["id"] for bot in calls[0]["body"]["bots"]] == bot_ids
+    assert db.matches.find_one()["bot_ids"] == bot_ids
+
+
+def test_table_ratings_score_every_pair(db, monkeypatch):
+    table_engine(monkeypatch, [300, 0, -300])
+    bot_ids = add_bots(db, 3)
+    run_tournament(db, dict(make_job(bot_ids), format="table"))
+    elo = [db.ratings.find_one({"_id": bot_id})["elo"] for bot_id in bot_ids]
+    assert elo == [pytest.approx(1216), pytest.approx(1200), pytest.approx(1184)]
+    assert all(db.ratings.find_one({"_id": bot_id})["matches_played"] == 1 for bot_id in bot_ids)

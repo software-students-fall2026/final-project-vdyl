@@ -29,6 +29,7 @@ def new():
                 request.form.getlist("bot_ids"),
                 request.form.get("hands_per_match", DEFAULT_HANDS),
                 created_by=session["user"],
+                fmt=request.form.get("format", "round_robin"),
             )
         except TournamentError as err:
             error = str(err)
