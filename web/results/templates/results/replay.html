@@ -2,6 +2,7 @@
 
 {% block content %}
 
+  <link rel="stylesheet" href="{{ url_for('results.static', filename='replay.css') }}">
   <section class="rs-page">
     <a class="rs-back" href="{{ url_for('results.match_detail', match_id=match.match_id) }}">&larr; Back to match</a>
     <div class="rs-hero">
@@ -15,15 +16,20 @@
       <div class="rs-seats" id="replay-seats"></div>
       <p class="rs-narration"><b id="replay-text"></b></p>
       <p class="rs-muted rs-center" id="replay-reason"></p>
+      <div class="rs-replay-progress"><div class="rs-replay-progress__bar" id="replay-progress"></div></div>
       <div class="rs-controls">
         <button type="button" id="replay-first">First</button>
         <button type="button" id="replay-prev">Back</button>
+        <button type="button" id="replay-play">Play</button>
         <button type="button" id="replay-next">Next</button>
         <button type="button" id="replay-last">Last</button>
-        <button type="button" id="replay-play">Play</button>
         <span class="rs-muted" id="replay-counter"></span>
       </div>
+      <p class="rs-muted rs-center rs-hint">Use the arrow keys to step, Space to play or pause, and Home or End to jump.</p>
     </div>
+
+    <h2>Action log</h2>
+    <ol class="rs-log" id="replay-log"></ol>
 
     <p class="rs-pager">
       {% if prev_no %}<a href="{{ url_for('results.replay', match_id=match.match_id, hand_no=prev_no) }}">&larr; Hand {{ prev_no }}</a>{% endif %}
