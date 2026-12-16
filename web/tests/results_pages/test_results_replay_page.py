@@ -41,3 +41,16 @@ def test_replay_has_autoplay(client, league):
     script = client.get("/results-static/replay.js")
     assert b"setInterval" in script.data
     script.close()
+
+
+def test_replay_page_has_player_controls(client, league):
+    text = client.get(f"/matches/{league['m1']}/hands/2").get_data(as_text=True)
+    for element in ("replay-play", "replay-progress", "replay-log"):
+        assert f'id="{element}"' in text
+    assert "replay.css" in text
+
+
+def test_replay_styles_are_served(client):
+    response = client.get("/results-static/replay.css")
+    assert response.status_code == 200
+    response.close()
