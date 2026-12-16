@@ -7,6 +7,7 @@ services:
     environment:
       - MONGO_URI=mongo
       - MONGO_DBNAME=poker_arena
+      - SECRET_KEY=${SECRET_KEY:-dev}
     depends_on:
       mongo:
         condition: service_healthy

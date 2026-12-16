@@ -5,8 +5,12 @@
     <section class="rs-page">
         <div class="rs-hero">
             <h1>Poker Arena</h1>
-            <p>Choose your bot and watch it play!</p>
-            <a class="rs-button" href="{{ url_for('results.bots') }}">Choose Your Bot</a>
+            <p>Build a poker bot from eight sliders, enter it in a round robin, and watch its Elo rise or fall.</p>
+            <div class="rs-actions">
+                <a class="rs-button" href="{{ url_for('results.bots') }}">Pick a preset</a>
+                <a class="rs-button" href="{{ url_for('builder.new_bot') }}">Build your own</a>
+                <a class="rs-button" href="{{ url_for('tournaments.new') }}">Start a tournament</a>
+            </div>
         </div>
     </section>
 
