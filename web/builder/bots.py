@@ -69,10 +69,11 @@ def get_bot(db, bot_id):
     return db.bots.find_one({"_id": ObjectId(bot_id)})
 
 
-def bot_rows(db):
+def bot_rows(db, owner=None):
     ratings = {str(doc["_id"]): doc for doc in db.ratings.find()}
     rows = []
-    for bot in db.bots.find({"owner": {"$ne": None}}).sort("name", 1):
+    query = {"owner": owner} if owner else {"owner": {"$ne": None}}
+    for bot in db.bots.find(query).sort("name", 1):
         rating = ratings.get(str(bot["_id"]), {})
         rows.append(
             {

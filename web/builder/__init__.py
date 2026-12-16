@@ -26,6 +26,13 @@ def bots():
     return render_template("builder/bots.html", rows=bot_rows(get_db()))
 
 
+@bp.get("/builder/mine")
+def my_bots():
+    if "user" not in session:
+        return redirect(url_for("login"))
+    return render_template("builder/bots.html", rows=bot_rows(get_db(), session["user"]), mine=True)
+
+
 @bp.get("/builder/new")
 def new_bot():
     if "user" not in session:

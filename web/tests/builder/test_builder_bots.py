@@ -149,3 +149,22 @@ def test_build_page_has_live_radar(client):
     assert '<svg class="bb-radar"' in text
     assert f'class="bb-radar-shape" points="{radar({})["shape"]}"' in text
     assert "radar.js" in text
+
+
+def test_my_bots_shows_only_mine(client, db):
+    create_bot(db, parse_bot(form(name="Mine")))
+    create_bot(db, parse_bot(form(name="Theirs", owner="someone else")))
+    text = client.get("/builder/mine").get_data(as_text=True)
+    assert "My bots" in text
+    assert "Mine" in text
+    assert "Theirs" not in text
+
+
+def test_my_bots_requires_login(db):
+    response = create_app(db).test_client().get("/builder/mine")
+    assert response.status_code == 302
+    assert response.headers["Location"].endswith("/login")
+
+
+def test_builder_page_links_to_my_bots(client):
+    assert "/builder/mine" in client.get("/builder").get_data(as_text=True)
