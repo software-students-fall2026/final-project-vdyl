@@ -19,6 +19,23 @@ A poker bot arena simulator. Each bot plays against other bots, and the results 
 - [Levi Gilbert-Adler](https://github.com/9021007)
 - [Monica Lee](https://github.com/monica9482)
 
+## Run Everything
+
+For convenience of development and deployment, we use Docker Compose for this app.
+
+#### **Step 1:** Copy `env.example` to `.env`:
+```cp env.example .env```
+
+#### **Step 2:** Create a secret key for `.env`:
+Generate a random long key using `openssl rand -hex 32` or `python3 -c 'import secrets; print(secrets.token_hex(32))'`. Your password manager may also have an option to generate one. Set `SECRET_KEY` in `.env` to this value.
+
+#### **Step 3:** Start the app:
+
+If you are deploying to production, run `docker compose up -d`.
+For local development, run `docker compose up --watch`. This will watch for code changes and automatically reflect them in the containers. 
+
+Port 80 will now serve the frontend. You can edit `docker-compose.yaml` to change the port.
+
 ## Subsystem 1: Game engine
 
 Plays no-limit Texas hold'em between bots and returns the results. A bot is just eight sliders (see [contracts](docs/contracts.md#bot)); the engine turns them into decisions, plays the hands, and reports chips won and how each bot played.
