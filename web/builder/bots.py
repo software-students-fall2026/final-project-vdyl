@@ -35,6 +35,16 @@ def parse_slider(form, key):
     return value
 
 
+def form_sliders(form):
+    sliders = {}
+    for key in SLIDER_KEYS:
+        try:
+            sliders[key] = parse_slider(form, key)
+        except BotError:
+            sliders[key] = DEFAULT_SLIDER
+    return sliders
+
+
 def parse_bot(form):
     name = form.get("name", "").strip()
     owner = form.get("owner", "").strip()

@@ -1,4 +1,4 @@
-<svg class="bb-radar" viewBox="0 0 {{ chart.size }} {{ chart.size }}" role="img" aria-label="Radar chart of the bot's sliders">
+<svg class="bb-radar" data-center="{{ chart.center }}" viewBox="0 0 {{ chart.size }} {{ chart.size }}" role="img" aria-label="Radar chart of the bot's sliders">
   {% for ring in chart.rings %}
   <polygon class="bb-radar-ring" points="{{ ring }}"></polygon>
   {% endfor %}
