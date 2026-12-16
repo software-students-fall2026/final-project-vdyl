@@ -40,7 +40,7 @@ No starter data is required. There are 6 default bots that autopopulate on start
 
 ## CI/CD
 
-Each subsystem has its own GitHub Actions workflow (`game-engine.yml`, `web.yml`, `arena.yml`) that runs black, pylint and the tests with at least 80% coverage on every push and pull request to `main`. On a push to `main` it also builds the image and pushes it to Docker Hub, and `deploy.yml` then pulls the new images on the Digital Ocean droplet and restarts the app. `integration.yml` runs end-to-end tests across the engine, arena and web app.
+Each subsystem has its own GitHub Actions workflow (`game-engine.yml`, `web.yml`, `arena.yml`) that runs `black`, `pylint` and ensures that tests have at least 80% coverage on every merge with `main`. On a push to `main`, it also builds the image and pushes it to Docker Hub. After all image builds complete, `deploy.yml` then automatically deploys the new images on the Digital Ocean droplet. `integration.yml` runs end-to-end tests across the engine, arena and web app.
 
 ## Subsystem 1: Game engine
 
