@@ -78,3 +78,5 @@ body { margin: 0; font-family: Arial, sans-serif; background-color: #e6e6e6; col
 .sprite_input { position: absolute; opacity: 0; width: 0; height: 0; pointer-events: none; }
 .sprite-select .sprite-card { opacity: 1; transition: opacity 0.2s ease, box-shadow 0.3s ease; }
 .sprite-select:has(.sprite_input:checked) .sprite-card:not(:has(.sprite_input:checked)) { opacity: 0.5; }
+
+.num-field { box-sizing: border-box; width: 6rem; padding: 0.5rem 0.75rem; font-size: 1rem; color: #111827; background-color: #ffffff; border: 1px solid #d1d5db; border-radius: 0.375rem; }

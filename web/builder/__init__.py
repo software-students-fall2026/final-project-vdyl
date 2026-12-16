@@ -37,14 +37,14 @@ def my_bots():
 @bp.get("/builder/new")
 def new_bot():
     if "user" not in session:
-        return redirect(url_for("login"))
+        return redirect(f"/login?next={request.path}")
     return render_bot_form({})
 
 
 @bp.post("/builder/new")
 def create():
     if "user" not in session:
-        return redirect(url_for("login"))
+        return redirect(f"/login?next={request.path}")
     try:
         bot_id = create_bot(get_db(), parse_bot({**request.form.to_dict(), "owner": session["user"]}))
     except BotError as error:

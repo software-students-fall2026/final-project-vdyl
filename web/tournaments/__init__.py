@@ -19,7 +19,7 @@ def index():
 @bp.route("/tournaments/new", methods=["GET", "POST"])
 def new():
     if "user" not in session:
-        return redirect(url_for("login"))
+        return redirect(f"/login?next={request.path}")
     db = get_db()
     error = None
     if request.method == "POST":

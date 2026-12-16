@@ -21,15 +21,16 @@ def get_db():
 @bp.get("/bots")
 @bp.get("/<username>/bots")
 def bots(username=None):
+    if session.get("user") is None:
+        return redirect(f"/login?next={request.path}")
     if username is not None:
-        if session.get("user") is None:
-            return redirect("/login")
         if session.get("user") != username:
             abort(404)
+    
+    if username:
         bots = list(get_db().bots.find({"owner": username}))
     else:
-        presets = get_db().bots.find({"sprite": {"$exists": True}}).sort("name", 1)
-        bots = list(presets)
+        bots = list(get_db().bots.find({"sprite": {"$exists": True}}).sort("name", 1))
 
     return render_template("results/bots.html", username=username, bots=bots)
 

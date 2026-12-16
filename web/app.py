@@ -73,27 +73,36 @@ def create_app(db=None):
 
     @app.route("/register", methods=["GET", "POST"])
     def register():
+        next_url = request.values.get("next") or ""
         if request.method == "POST":
             username = request.form.get("username", "").strip()
             password = request.form.get("password", "")
             try:
                 create_user(db, username, password)
             except ValueError as error:
-                return render_template("results/register.html", error=str(error))
+                return render_template("results/register.html", error=str(error), next_url=next_url)
             session["user"] = username
-            return redirect(url_for("home"))
-        return render_template("results/register.html")
+            if next_url:
+                return redirect(next_url)
+            else:
+                return redirect(url_for("home"))
+        
+        return render_template("results/register.html", next_url=next_url)
 
     @app.route("/login", methods=["GET", "POST"])
     def login():
+        next_url = request.args.get("next") or ""
         if request.method == "POST":
             username = request.form.get("username", "").strip()
             user = verify_user(db, username, request.form.get("password", ""))
             if user is None:
-                return render_template("results/login.html", error="Wrong username or password.")
+                return render_template("results/login.html", error="Wrong username or password.", next_url=next_url)
             session["user"] = username
-            return redirect(url_for("home"))
-        return render_template("results/login.html")
+            if next_url:
+                return redirect(next_url)
+            else:
+                return redirect(url_for("home"))
+        return render_template("results/login.html", next_url=next_url)
 
     @app.route("/logout")
     def logout():
