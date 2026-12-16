@@ -17,7 +17,7 @@
             <h2>Bots</h2>
             <div class="rs-cards">
                 {% for bot in bots %}
-                    <a href="{{ url_for('results.select_bot', username = username, bot_id = bot._id) }}" class="card-link">
+                    <a href="{{ url_for('results.select_bot', bot_id = bot._id) }}" class="card-link">
                         <div class="card">
                             <img src = "{{ url_for('results.static', filename='images/' + bot.sprite) }}" width = "100%">
                             <div class="container">
