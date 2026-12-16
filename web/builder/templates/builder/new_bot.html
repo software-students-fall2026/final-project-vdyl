@@ -24,8 +24,8 @@
 				{% for sprite in sprites %}
 					<div class="sprite-card">
 						<label>
-							<input class="sprite_input" type="radio" name="sprite" value="{{ sprite }}" required>
-							<img class="sprite_img" src="{{ url_for('results.static', filename='images/' + sprite) }}">
+							<input class="sprite-input" type="radio" name="sprite" value="{{ sprite }}" required>
+							<img class="sprite-img" src="{{ url_for('results.static', filename='images/' + sprite) }}">
 						</label>
 					</div>
 				{% endfor %}

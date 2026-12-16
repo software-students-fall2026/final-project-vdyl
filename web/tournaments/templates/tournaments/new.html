@@ -17,11 +17,12 @@
             <h2>Bots</h2>
             <div class="rs-cards">
                 {% for bot in bots %}
-                    <a href="{{ url_for('results.select_bot', bot_id = bot._id) }}" class="card-link">
+                    <label class="card-link">
                         <div class="card">
+                            <input class="bot-input" type="checkbox" name="bot_ids" value="{{ bot._id }}">
                             <img src = "{{ url_for('results.static', filename='images/' + bot.sprite) }}" width = "100%">
                             <div class="container">
-                                <h4><b>{{ bot.name }}</b></h4>
+                                <h4><b>{{ bot.name }}</b><a href="{{ url_for('results.select_bot', bot_id = bot._id) }}">&gt;</a></h4>
                                 {% if bot.owner %}
                                     <p>Created by: {{ bot.owner }}</p>
                                 {% else %}
@@ -29,7 +30,7 @@
                                 {% endif %}
                             </div>
                         </div>
-                    </a>
+                    </label>
                 {% endfor %}
             </div>
             <h2>Hands Per Match</h2>
