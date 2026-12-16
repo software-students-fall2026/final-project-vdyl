@@ -77,14 +77,70 @@ black --check .
 pylint app.py engine tests
 ```
 
-## Subsystem 2: Web UI:
+## Subsystem 2: Web app
 
-The web UI displays the leaderboard, as well as a head-to-head and match view. It is a Python Flask app that communicates with the database (MongoDB) and the game enigne.
+A Flask app (`web/`) on top of MongoDB. Live at https://poker.centipedes.me/.
 
+- **Accounts:** register and log in (passwords are hashed). Building bots and starting tournaments need an account.
+- **Presets** (`/bots`): six ready-made bots: Rock, Maniac, Calling Station, Shark, Hothead and Balanced.
+- **Builder** (`/builder`, `/builder/new`, `/builder/mine`): build a bot from the eight sliders with a live radar chart, see every community bot with its Elo, or just your own.
+- **Tournaments** (`/tournaments`): pick 2-16 bots and the hands per match. The tournament is queued for the arena worker, and the list shows it as queued, running, done or failed, with a link to its matches.
+- **Results:** leaderboard by Elo, head-to-head grid, match pages and a hand-by-hand replay viewer.
 
-## Subsystem 3: Database:
+### Web tests and lint
 
-The database used in this project is MongoDB. It stores the leaderboard and other data.
+```
+cd web
+pip install -r requirements-dev.txt
+black --check .
+pylint app.py results builder tournaments tests
+python -m pytest --cov=app --cov=results --cov=builder --cov=tournaments
+```
+
+## Subsystem 3: Arena worker
+
+A background worker (`arena/`) with no web interface. It turns queued tournaments into played matches:
+
+1. Every 5 seconds it claims the oldest tournament with status `queued` and marks it `running`.
+2. It schedules a round robin: one match per pair of bots, with match seed = tournament seed + pair index, so a tournament can be replayed exactly.
+3. It plays each match by calling the game engine's `POST /play`, then saves the match to `matches` and up to 20 sample hands to `hands` for the replay viewer.
+4. After each match it updates Elo: every bot starts at 1200, K = 32, and the result is a win, loss or draw by net chips.
+5. It marks the tournament `done`, or `failed` with the error message if something goes wrong (for example, the engine can't be reached).
+
+It reads `MONGO_URI`, `MONGO_DBNAME` and `ENGINE_URL` (default `http://localhost:5001`).
+
+### Run the arena on its own
+
+Needs MongoDB and the game engine running:
+
+```
+cd arena
+pip install -r requirements.txt
+python -m arena.worker
+```
+
+### Arena tests and lint
+
+```
+cd arena
+pip install -r requirements-dev.txt
+black --check .
+pylint arena tests
+python -m pytest --cov=arena
+```
+
+## Subsystem 4: Database
+
+MongoDB 9, started by docker compose, with its data kept in `./db`. Collections:
+
+| Collection | What it holds | Main fields |
+|---|---|---|
+| `users` | accounts | `username`, `password_hash` |
+| `bots` | presets and user-built bots | `name`, `owner` (empty for presets), `sliders` (the 8 values from 0 to 1), `created_at`; presets also have `description` and `sprite` |
+| `tournaments` | the arena's job queue | `status` (queued, running, done, failed), `bot_ids`, `hands_per_match`, `seed`, `created_by`, `created_at`, `started_at`, `finished_at`, `error` |
+| `matches` | one row per played match | `tournament_id`, `bot_ids`, `seed`, `hands_played`, `results` (net chips and stats per bot), `created_at` |
+| `hands` | sample hands for the replay viewer | `match_id`, `hand_no`, `button`, `hole_cards`, `board`, `actions`, `winners` |
+| `ratings` | each bot's Elo | `_id` (the bot id), `elo`, `matches_played`, `updated_at` |
 
 ## 
 
