@@ -96,13 +96,13 @@ Database `poker_arena`.
 | collection | fields |
 |---|---|
 | bots | `_id, name, owner, sliders, created_at` |
-| tournaments | `_id, status, bot_ids, hands_per_match, seed, created_at, started_at, finished_at, error` |
+| tournaments | `_id, status, format, bot_ids, hands_per_match, seed, created_by, created_at, started_at, finished_at, error` |
 | matches | `_id, tournament_id, bot_ids, seed, hands_played, results, created_at` |
 | hands | `_id, match_id, hand_no, button, hole_cards, board, actions, winners` |
 | ratings | `_id (bot_id), elo, matches_played, updated_at` |
 
 - `tournaments` is the job queue. web inserts `status: "queued"`, the arena claims one with `find_one_and_update` to `running` and sets it to `done` or `failed` (with `error`).
-- The arena plays a round robin: one `/play` call per pair of bots, with match seed = tournament seed + pair index.
+- The arena reads `format`. `round_robin` (the default) is one `/play` call per pair of bots, with match seed = tournament seed + pair index. `table` is one `/play` call with all the bots (2-6) at the tournament seed.
 - `results` in matches uses the `/play` result format. `hands` stores the returned histories.
-- Elo starts at 1200, K = 32, updated after each match from the sign of net_chips.
+- Elo starts at 1200, K = 32. After each match every pair of bots in it is scored as a win, loss or draw by comparing their net_chips, and each pair's change is divided by (number of bots - 1). With two bots this is plain Elo.
 - Ids in API calls are `str(ObjectId)`.

@@ -105,7 +105,7 @@ A Flask app (`web/`) on top of MongoDB. Live at https://poker.centipedes.me/.
 - **Accounts:** register and log in (passwords are hashed). Building bots and starting tournaments need an account.
 - **Presets** (`/bots`): six ready-made bots: Rock, Maniac, Calling Station, Shark, Hothead and Balanced.
 - **Builder** (`/builder`, `/builder/new`, `/builder/mine`): build a bot from the eight sliders with a live radar chart, see every community bot with its Elo, or just your own.
-- **Tournaments** (`/tournaments`): pick 2-16 bots and the hands per match. The tournament is queued for the arena worker, and the list shows it as queued, running, done or failed, with a link to its matches.
+- **Tournaments** (`/tournaments`): pick the bots, the hands per match and a format: a heads-up round robin (2-16 bots, every pair plays once) or one table (2-6 bots at the same table). The tournament is queued for the arena worker, and the list shows it as queued, running, done or failed, with a link to its matches.
 - **Results:** leaderboard by Elo, head-to-head grid, match pages and a hand-by-hand replay viewer.
 
 ### Web tests and lint
@@ -123,9 +123,9 @@ python -m pytest --cov=app --cov=results --cov=builder --cov=tournaments
 A background worker (`arena/`) with no web interface. It turns queued tournaments into played matches:
 
 1. Every 5 seconds it claims the oldest tournament with status `queued` and marks it `running`.
-2. It schedules a round robin: one match per pair of bots, with match seed = tournament seed + pair index, so a tournament can be replayed exactly.
+2. It schedules the matches: a round robin has one match per pair of bots, with match seed = tournament seed + pair index; a table tournament is a single match with all the bots. Either way a tournament can be replayed exactly.
 3. It plays each match by calling the game engine's `POST /play`, then saves the match to `matches` and up to 20 sample hands to `hands` for the replay viewer.
-4. After each match it updates Elo: every bot starts at 1200, K = 32, and the result is a win, loss or draw by net chips.
+4. After each match it updates Elo: every bot starts at 1200 with K = 32, and every pair of bots in the match counts as a win, loss or draw by net chips, scaled down for bigger tables.
 5. It marks the tournament `done`, or `failed` with the error message if something goes wrong (for example, the engine can't be reached).
 
 It reads `MONGO_URI`, `MONGO_DBNAME` and `ENGINE_URL` (default `http://localhost:5001`).

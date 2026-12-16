@@ -1,5 +1,5 @@
 from datetime import datetime, timezone
-
+from itertools import combinations
 from bson import ObjectId
 
 from arena.elo import START_RATING, update_ratings
@@ -40,11 +40,16 @@ def save_rating(db, bot_id, elo):
 
 
 def update_match_ratings(db, bot_ids, results):
-    first, second = bot_ids
     chips = {result["bot_id"]: result["net_chips"] for result in results}
-    new_first, new_second = update_ratings(get_rating(db, first), get_rating(db, second), chips[first])
-    save_rating(db, first, new_first)
-    save_rating(db, second, new_second)
+    before = {bot_id: get_rating(db, bot_id) for bot_id in bot_ids}
+    change = dict.fromkeys(bot_ids, 0.0)
+    for first, second in combinations(bot_ids, 2):
+        new_first, _ = update_ratings(before[first], before[second], chips[first] - chips[second])
+        step = (new_first - before[first]) / (len(bot_ids) - 1)
+        change[first] += step
+        change[second] -= step
+    for bot_id in bot_ids:
+        save_rating(db, bot_id, before[bot_id] + change[bot_id])
 
 
 def save_match(db, tournament_id, bot_ids, response):
@@ -74,7 +79,7 @@ def play_match(db, tournament_id, bots, match, hands, engine_url=None):
 
 def run_tournament(db, tournament, engine_url=None):
     bot_ids = [str(bot_id) for bot_id in tournament["bot_ids"]]
-    matches = schedule(bot_ids, tournament["seed"])
+    matches = schedule(bot_ids, tournament["seed"], table=tournament.get("format") == "table")
     bots = load_bots(db, bot_ids)
     hands = tournament["hands_per_match"]
     return [play_match(db, str(tournament["_id"]), bots, match, hands, engine_url) for match in matches]

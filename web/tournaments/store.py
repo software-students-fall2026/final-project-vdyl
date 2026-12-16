@@ -8,6 +8,8 @@ MAX_BOTS = 16
 MIN_HANDS = 10
 MAX_HANDS = 1000
 DEFAULT_HANDS = 200
+MAX_TABLE = 6
+FORMATS = ("round_robin", "table")
 
 
 class TournamentError(ValueError):
@@ -24,10 +26,15 @@ def parse_hands(raw):
     return hands
 
 
-def create_tournament(db, bot_ids, hands_per_match=DEFAULT_HANDS, seed=None, created_by=None):
+def create_tournament(
+    db, bot_ids, hands_per_match=DEFAULT_HANDS, seed=None, created_by=None, fmt="round_robin"
+):
+    if fmt not in FORMATS:
+        raise TournamentError("unknown format")
     unique = list(dict.fromkeys(bot_ids))
-    if not MIN_BOTS <= len(unique) <= MAX_BOTS:
-        raise TournamentError(f"pick {MIN_BOTS}-{MAX_BOTS} different bots")
+    most = MAX_TABLE if fmt == "table" else MAX_BOTS
+    if not MIN_BOTS <= len(unique) <= most:
+        raise TournamentError(f"pick {MIN_BOTS}-{most} different bots")
     if not all(ObjectId.is_valid(bot_id) for bot_id in unique):
         raise TournamentError("unknown bot")
     object_ids = [ObjectId(bot_id) for bot_id in unique]
@@ -35,6 +42,7 @@ def create_tournament(db, bot_ids, hands_per_match=DEFAULT_HANDS, seed=None, cre
         raise TournamentError("unknown bot")
     doc = {
         "status": "queued",
+        "format": fmt,
         "bot_ids": unique,
         "hands_per_match": parse_hands(hands_per_match),
         "seed": random.randrange(2**31) if seed is None else seed,

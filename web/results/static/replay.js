@@ -54,9 +54,34 @@
     render();
   }
 
-  el("replay-first").onclick = function () { go(0); };
-  el("replay-prev").onclick = function () { go(index - 1); };
-  el("replay-next").onclick = function () { go(index + 1); };
-  el("replay-last").onclick = function () { go(frames.length - 1); };
+  var timer = null;
+  var STEP_MS = 1200;
+
+  function stop() {
+    clearInterval(timer);
+    timer = null;
+    el("replay-play").textContent = "Play";
+  }
+
+  function play() {
+    if (index === frames.length - 1) go(0);
+    el("replay-play").textContent = "Pause";
+    timer = setInterval(function () {
+      if (index >= frames.length - 1) {
+        stop();
+        return;
+      }
+      go(index + 1);
+    }, STEP_MS);
+  }
+
+  el("replay-play").onclick = function () {
+    if (timer) stop();
+    else play();
+  };
+  el("replay-first").onclick = function () { stop(); go(0); };
+  el("replay-prev").onclick = function () { stop(); go(index - 1); };
+  el("replay-next").onclick = function () { stop(); go(index + 1); };
+  el("replay-last").onclick = function () { stop(); go(frames.length - 1); };
   render();
 })();
