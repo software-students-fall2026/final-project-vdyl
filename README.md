@@ -9,7 +9,7 @@ Docker Hub:
 
 Deployed URL: https://poker.centipedes.me/
 
-A poker bot arena simulator. Each bot plays against other bots, and the results are displayed in a web UI.
+Build poker bots from eight personality sliders, put them in tournaments against each other, and see who comes out on top. A game engine plays no-limit Texas hold'em between the bots, an arena worker runs the tournaments in the background, and a web app shows the leaderboard, head-to-head records, match histories and a hand-by-hand replay of sample hands.
 
 ## Team
 
@@ -37,6 +37,10 @@ For local development, run `docker compose up --watch`. This will watch for code
 Port 80 will now serve the frontend. You can edit `docker-compose.yaml` to change the port.
 
 No starter data is required. There are 6 default bots that autopopulate on startup. Optionally, you can add some sample matches and replays using `docker compose exec web python -m results.demo_data`, followed by `docker compose restart web`. Be aware that doing so will wipe existing bots, tournaments, matches, and ratings.
+
+## CI/CD
+
+Each subsystem has its own GitHub Actions workflow (`game-engine.yml`, `web.yml`, `arena.yml`) that runs black, pylint and the tests with at least 80% coverage on every push and pull request to `main`. On a push to `main` it also builds the image and pushes it to Docker Hub, and `deploy.yml` then pulls the new images on the Digital Ocean droplet and restarts the app. `integration.yml` runs end-to-end tests across the engine, arena and web app.
 
 ## Subsystem 1: Game engine
 
@@ -106,7 +110,7 @@ A Flask app (`web/`) on top of MongoDB. Live at https://poker.centipedes.me/.
 - **Presets** (`/bots`): six ready-made bots: Rock, Maniac, Calling Station, Shark, Hothead and Balanced.
 - **Builder** (`/builder`, `/builder/new`, `/builder/mine`): build a bot from the eight sliders with a live radar chart, see every community bot with its Elo, or just your own.
 - **Tournaments** (`/tournaments`): pick the bots, the hands per match and a format: a heads-up round robin (2-16 bots, every pair plays once) or one table (2-6 bots at the same table). The tournament is queued for the arena worker, and the list shows it as queued, running, done or failed, with a link to its matches.
-- **Results:** leaderboard by Elo, head-to-head grid, match pages and a hand-by-hand replay viewer.
+- **Results:** leaderboard by Elo, head-to-head grid, match pages and a hand-by-hand replay viewer with step buttons and Play/Pause autoplay.
 
 ### Web tests and lint
 
@@ -158,7 +162,7 @@ MongoDB 9, started by docker compose, with its data kept in `./db`. Collections:
 |---|---|---|
 | `users` | accounts | `username`, `password_hash` |
 | `bots` | presets and user-built bots | `name`, `owner` (empty for presets), `sliders` (the 8 values from 0 to 1), `created_at`; presets also have `description` and `sprite` |
-| `tournaments` | the arena's job queue | `status` (queued, running, done, failed), `bot_ids`, `hands_per_match`, `seed`, `created_by`, `created_at`, `started_at`, `finished_at`, `error` |
+| `tournaments` | the arena's job queue | `status` (queued, running, done, failed), `format` (round_robin or table), `bot_ids`, `hands_per_match`, `seed`, `created_by`, `created_at`, `started_at`, `finished_at`, `error` |
 | `matches` | one row per played match | `tournament_id`, `bot_ids`, `seed`, `hands_played`, `results` (net chips and stats per bot), `created_at` |
 | `hands` | sample hands for the replay viewer | `match_id`, `hand_no`, `button`, `hole_cards`, `board`, `actions`, `winners` |
 | `ratings` | each bot's Elo | `_id` (the bot id), `elo`, `matches_played`, `updated_at` |
