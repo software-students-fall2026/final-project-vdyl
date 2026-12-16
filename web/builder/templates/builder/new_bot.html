@@ -9,15 +9,29 @@
   {% if error %}<p class="bb-error">{{ error }}</p>{% endif %}
   {% include "builder/_radar.html" %}
   <form method="post" class="bb-form">
-    <label class="bb-field">Name <input name="name" maxlength="30" required value="{{ form.get('name', '') }}"></label>
-    {% for key, low, high in sliders %}
-    <div class="bb-slider">
-      <label for="{{ key }}">{{ key.replace('_', ' ') | capitalize }} <output id="{{ key }}-value">{{ form.get(key, 0.5) }}</output></label>
-      <input type="range" id="{{ key }}" name="{{ key }}" min="0" max="1" step="0.05" value="{{ form.get(key, 0.5) }}" oninput="document.getElementById('{{ key }}-value').value = this.value">
-      <div class="bb-hints"><span>{{ low }}</span><span>{{ high }}</span></div>
-    </div>
-    {% endfor %}
-    <p class="rs-center"><button type="submit">Save bot</button></p>
+	<div class="bot-row">
+			<div class = "bleft-col">
+    			<label class="bb-field">Name <input name="name" maxlength="30" required value="{{ form.get('name', '') }}"></label>
+    				{% for key, low, high in sliders %}
+    					<div class="bb-slider">
+							<label for="{{ key }}">{{ key.replace('_', ' ') | capitalize }} <output id="{{ key }}-value">{{ form.get(key, 0.5) }}</output></label>
+							<input type="range" id="{{ key }}" name="{{ key }}" min="0" max="1" step="0.05" value="{{ form.get(key, 0.5) }}" oninput="document.getElementById('{{ key }}-value').value = this.value">
+     				 		<div class="bb-hints"><span>{{ low }}</span><span>{{ high }}</span></div>
+    					</div>
+    				{% endfor %}
+				</div>
+				<div class = "sprite-select">
+				{% for sprite in sprites %}
+					<div class="sprite-card">
+						<label>
+							<input class="sprite_input" type="radio" name="sprite" value="{{ sprite }}" required>
+							<img class="sprite_img" src="{{ url_for('results.static', filename='images/' + sprite) }}">
+						</label>
+					</div>
+				{% endfor %}
+			</div>
+		</div>
+    	<p class="rs-center"><button type="submit">Save bot</button></p>
   </form>
 </section>
 {% endblock %}

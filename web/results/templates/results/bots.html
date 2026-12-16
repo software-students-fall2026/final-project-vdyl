@@ -4,22 +4,33 @@
 
     <section class="rs-page">
         <div class="rs-hero">
-            <h1>Presets</h1>
-            <p>Pick your bot from the presets</p>
+            {% if username %}
+                <h1>{{ username }}'s Bots</h1>
+            {% else %}
+                <h1>Bots</h1>
+            {% endif %}
         </div>
-        <div class="rs-cards">
-            {% for bot in bots %}
-                <a href="{{ url_for('results.select_bot', bot_id = bot._id) }}" class="card-link">
-                    <div class="card">
-                        <img src = "{{ url_for('results.static', filename='images/' + bot.sprite) }}" width = "100%">
-                        <div class="container">
-                            <h4><b>{{ bot.name }}</b></h4>
-                            <p>{{ bot.description }}</p>
+        {% if bots %}
+            <div class="rs-cards">
+                {% for bot in bots %}
+                    <a href="{{ url_for('results.select_bot', username = username, bot_id = bot._id) }}" class="card-link">
+                        <div class="card">
+                            <img src = "{{ url_for('results.static', filename='images/' + bot.sprite) }}" width = "100%">
+                            <div class="container">
+                                <h4><b>{{ bot.name }}</b></h4>
+                                {% if bot.owner %}
+                                    <p>Created by: {{ bot.owner }}</p>
+                                {% else %}
+                                    <p>{{ bot.description }}</p>
+                                {% endif %}
+                            </div>
                         </div>
-                    </div>
-                </a>
-            {% endfor %}
-        </div>
+                    </a>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p>No bots created yet</p>
+        {% endif %}
     </section>
 
 {% endblock %}

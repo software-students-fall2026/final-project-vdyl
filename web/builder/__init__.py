@@ -18,7 +18,8 @@ def get_db():
 
 def render_bot_form(form, error=None):
     chart = radar(form_sliders(form))
-    return render_template("builder/new_bot.html", form=form, error=error, sliders=SLIDERS, chart=chart)
+    sprites = ["sprite1.png", "sprite2.png", "sprite3.png", "sprite4.png", "sprite5.png", "sprite6.png", "sprite7.png", "sprite8.png"]
+    return render_template("builder/new_bot.html", form=form, error=error, sliders=SLIDERS, chart=chart, sprites=sprites)
 
 
 @bp.get("/builder")

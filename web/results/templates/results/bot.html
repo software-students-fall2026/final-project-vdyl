@@ -4,8 +4,11 @@
 
     <section class="rs-page">
         <div class="rs-hero">
-            <h1>Bots</h1>
-            <p>Pick your bot from the presets</p>
+            {% if username %}
+                <h1>{{ username }}'s Bots</h1>
+            {% else %}
+                <h1>Bots</h1>
+            {% endif %}
         </div>
         <div class="bot-row">
             <div class = "left-col">
@@ -16,7 +19,7 @@
                         <p>{{ bot.description }}</p>
                     </div>
                 </div>
-                <a href = "{{ url_for('results.bots') }}">Back</a>
+                <a href = "{{ url_for('results.bots', username=username) }}">Back</a>
             </div>
             <div class="sliders">
                 {% for slider in bot.sliders %}

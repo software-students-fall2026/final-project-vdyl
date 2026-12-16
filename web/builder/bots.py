@@ -48,12 +48,13 @@ def form_sliders(form):
 def parse_bot(form):
     name = form.get("name", "").strip()
     owner = form.get("owner", "").strip()
+    sprite = form.get("sprite")
     if not 1 <= len(name) <= MAX_NAME:
         raise BotError(f"name must be 1-{MAX_NAME} characters")
     if not owner:
         raise BotError("owner is required")
     sliders = {key: parse_slider(form, key) for key in SLIDER_KEYS}
-    return {"name": name, "owner": owner, "sliders": sliders}
+    return {"name": name, "owner": owner, "sliders": sliders, "sprite": sprite}
 
 
 def create_bot(db, bot):

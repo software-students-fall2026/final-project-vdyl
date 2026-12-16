@@ -1,6 +1,6 @@
 """Results pages: leaderboard, head to head records, match pages and the hand replay viewer"""
 
-from flask import Blueprint, abort, current_app, render_template, request
+from flask import Blueprint, abort, current_app, render_template, request, session, redirect
 from bson.objectid import ObjectId
 from . import queries
 from .replay import DEFAULT_STACK, build_replay
@@ -19,19 +19,30 @@ def get_db():
 
 
 @bp.get("/bots")
-def bots():
-    presets = get_db().bots.find({"sprite": {"$exists": True}}).sort("name", 1)
-    return render_template("results/bots.html", bots=list(presets))
+@bp.get("/<username>/bots")
+def bots(username=None):
+    if username is not None:
+        if session.get("user") is None:
+            return redirect("/login")
+        if session.get("user") != username:
+            abort(404)
+        bots = list(get_db().bots.find({"owner": username}))
+    else:
+        presets = get_db().bots.find({"sprite": {"$exists": True}}).sort("name", 1)
+        bots = list(presets)
+
+    return render_template("results/bots.html", username=username, bots=bots)
 
 
 @bp.get("/bots/<bot_id>")
-def select_bot(bot_id):
+@bp.get("/<username>/<bot_id>")
+def select_bot(bot_id, username=None):
     if not ObjectId.is_valid(bot_id):
         abort(404)
     bot = get_db().bots.find_one({"_id": ObjectId(bot_id)})
     if bot is None:
         abort(404)
-    return render_template("results/bot.html", bot=bot)
+    return render_template("results/bot.html", username=username, bot=bot)
 
 
 @bp.get("/leaderboard")
