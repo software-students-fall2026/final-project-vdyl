@@ -1,0 +1,10 @@
+<svg class="bb-radar" data-center="{{ chart.center }}" viewBox="0 0 {{ chart.size }} {{ chart.size }}" role="img" aria-label="Radar chart of the bot's sliders">
+  {% for ring in chart.rings %}
+  <polygon class="bb-radar-ring" points="{{ ring }}"></polygon>
+  {% endfor %}
+  {% for axis in chart.axes %}
+  <line class="bb-radar-axis" x1="{{ chart.center }}" y1="{{ chart.center }}" x2="{{ axis.end[0] }}" y2="{{ axis.end[1] }}"></line>
+  <text class="bb-radar-label" x="{{ axis.label[0] }}" y="{{ axis.label[1] }}" text-anchor="middle" dominant-baseline="middle">{{ axis.key.replace('_', ' ') | capitalize }}</text>
+  {% endfor %}
+  <polygon class="bb-radar-shape" points="{{ chart.shape }}"></polygon>
+</svg>

@@ -2,7 +2,8 @@ import pytest
 from bson import ObjectId
 
 from app import create_app
-from builder.bots import SLIDER_KEYS, BotError, bot_rows, create_bot, get_bot, parse_bot
+from builder.bots import SLIDER_KEYS, BotError, bot_rows, create_bot, form_sliders, get_bot, parse_bot
+from builder.radar import radar
 
 
 def form(**changes):
@@ -125,3 +126,26 @@ def test_empty_builder_page(client):
 
 def test_unknown_bot_page_is_404(client):
     assert client.get("/builder/not-an-id").status_code == 404
+
+
+def test_bot_page_draws_radar_chart(client, db):
+    bot_id = create_bot(db, parse_bot(form()))
+    text = client.get(f"/builder/{bot_id}").get_data(as_text=True)
+    shape = radar(dict.fromkeys(SLIDER_KEYS, 0.7))["shape"]
+    assert '<svg class="bb-radar"' in text
+    assert text.count('class="bb-radar-axis"') == 8
+    assert f'class="bb-radar-shape" points="{shape}"' in text
+
+
+def test_form_sliders_fall_back_to_half_on_bad_input():
+    sliders = form_sliders(form(bluff="lots", tilt="2"))
+    assert sliders["bluff"] == 0.5
+    assert sliders["tilt"] == 0.5
+    assert sliders["aggression"] == 0.7
+
+
+def test_build_page_has_live_radar(client):
+    text = client.get("/builder/new").get_data(as_text=True)
+    assert '<svg class="bb-radar"' in text
+    assert f'class="bb-radar-shape" points="{radar({})["shape"]}"' in text
+    assert "radar.js" in text
