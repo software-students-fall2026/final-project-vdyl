@@ -24,7 +24,10 @@ def logged_in_user(client):
 
 
 def test_home_and_health(client):
-    assert client.get("/").status_code == 200
+    home = client.get("/")
+    assert home.status_code == 200
+    for link in [b"/bots", b"/builder/new", b"/tournaments/new"]:
+        assert link in home.data
     assert client.get("/health").get_json() == {"status": "ok"}
 
 

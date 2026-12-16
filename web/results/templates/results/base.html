@@ -13,6 +13,7 @@
             <a class="rs-tab" href = "{{ url_for('results.head_to_head') }}">Head-to-Head</a>
             <a class="rs-tab" href = "{{ url_for('results.matches') }}">Matches</a>
             <a class="rs-tab" href = "/builder">Builder</a>
+            <a class="rs-tab" href = "/tournaments">Tournaments</a>
             {% if 'user' not in session %}
                 <a class="rs-tab nav-right" href = "/login">Login</a>
             {% else %}
