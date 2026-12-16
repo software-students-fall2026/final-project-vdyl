@@ -1,6 +1,7 @@
 from flask import Blueprint, abort, current_app, redirect, render_template, request, session, url_for
 
 from .bots import SLIDERS, BotError, bot_rows, create_bot, get_bot, parse_bot
+from .radar import radar
 
 bp = Blueprint(
     "builder",
@@ -47,4 +48,5 @@ def bot_detail(bot_id):
     bot = get_bot(get_db(), bot_id)
     if bot is None:
         abort(404)
-    return render_template("builder/bot.html", bot=bot, sliders=SLIDERS)
+    chart = radar(bot.get("sliders", {}))
+    return render_template("builder/bot.html", bot=bot, sliders=SLIDERS, chart=chart)

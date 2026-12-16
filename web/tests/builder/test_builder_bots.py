@@ -3,6 +3,7 @@ from bson import ObjectId
 
 from app import create_app
 from builder.bots import SLIDER_KEYS, BotError, bot_rows, create_bot, get_bot, parse_bot
+from builder.radar import radar
 
 
 def form(**changes):
@@ -125,3 +126,12 @@ def test_empty_builder_page(client):
 
 def test_unknown_bot_page_is_404(client):
     assert client.get("/builder/not-an-id").status_code == 404
+
+
+def test_bot_page_draws_radar_chart(client, db):
+    bot_id = create_bot(db, parse_bot(form()))
+    text = client.get(f"/builder/{bot_id}").get_data(as_text=True)
+    shape = radar(dict.fromkeys(SLIDER_KEYS, 0.7))["shape"]
+    assert '<svg class="bb-radar"' in text
+    assert text.count('class="bb-radar-axis"') == 8
+    assert f'class="bb-radar-shape" points="{shape}"' in text
