@@ -14,20 +14,27 @@
     <a class="rs-button" href="{{ url_for('builder.my_bots') }}">My bots</a>
     {% endif %}
   </div>
-  {% if rows %}
-  <table class="rs-table">
-    <tr><th>Name</th><th>Owner</th><th class="rs-num">Elo</th><th class="rs-num">Matches</th></tr>
-    {% for row in rows %}
-    <tr>
-      <td><a href="{{ url_for('builder.bot_detail', bot_id=row.id) }}">{{ row.name }}</a></td>
-      <td>{{ row.owner }}</td>
-      <td class="rs-num">{{ row.elo }}</td>
-      <td class="rs-num">{{ row.matches }}</td>
-    </tr>
-    {% endfor %}
-  </table>
-  {% else %}
-  <p class="rs-center rs-muted">No bots yet. Build the first one.</p>
-  {% endif %}
+	{% if bots %}
+			<div class="rs-cards">
+				{% for bot in bots %}
+					<a href="{{ url_for('results.select_bot', bot_id = bot._id, back_endpoint='builder.bots') }}" class="card-link">
+						<div class="card">
+							<img src = "{{ url_for('results.static', filename='images/' + bot.sprite) }}" width = "100%">
+							<div class="container">
+								<h4><b>{{ bot.name }}</b></h4>
+								{% if bot.owner %}
+									<p>Created by: {{ bot.owner }}</p>
+								{% else %}
+									<p>{{ bot.description }}</p>
+								{% endif %}
+							</div>
+						</div>
+					</a>
+				{% endfor %}
+			</div>
+		{% else %}
+			<p class="rs-center rs-muted">No bots yet. Build the first one.</p>
+		{% endif %}
+		
 </section>
 {% endblock %}

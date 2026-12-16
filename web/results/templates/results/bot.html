@@ -19,7 +19,7 @@
                         <p>{{ bot.description }}</p>
                     </div>
                 </div>
-                <a href = "{{ url_for('results.bots', username=username) }}">Back</a>
+                <a href = "{{ url_for(back_endpoint, username=username) }}">Back</a>
             </div>
             <div class="sliders">
                 {% for slider in bot.sliders %}

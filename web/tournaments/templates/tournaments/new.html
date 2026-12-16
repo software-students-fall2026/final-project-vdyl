@@ -22,7 +22,10 @@
                             <input class="bot-input" type="checkbox" name="bot_ids" value="{{ bot._id }}">
                             <img src = "{{ url_for('results.static', filename='images/' + bot.sprite) }}" width = "100%">
                             <div class="container">
-                                <h4><b>{{ bot.name }}</b><a href="{{ url_for('results.select_bot', bot_id = bot._id) }}">&gt;</a></h4>
+                                <div class="button-row">
+                                    <h4><b>{{ bot.name }}</b></h4>
+                                    <a class="details-button" href="{{ url_for('results.select_bot', bot_id=bot._id, back_endpoint='tournaments.new') }}">&gt;</a>
+                                </div>
                                 {% if bot.owner %}
                                     <p>Created by: {{ bot.owner }}</p>
                                 {% else %}

@@ -24,7 +24,7 @@ def render_bot_form(form, error=None):
 
 @bp.get("/builder")
 def bots():
-    return render_template("builder/bots.html", rows=bot_rows(get_db()))
+    return render_template("builder/bots.html", bots = list(get_db().bots.find({"owner": {"$ne": None}}).sort("name", 1)))
 
 
 @bp.get("/builder/mine")

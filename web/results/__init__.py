@@ -35,15 +35,17 @@ def bots(username=None):
     return render_template("results/bots.html", username=username, bots=bots)
 
 
-@bp.get("/bots/<bot_id>")
-@bp.get("/<username>/<bot_id>")
-def select_bot(bot_id, username=None):
+@bp.get("/tournament/new/bots/<bot_id>", defaults={"back_endpoint": "tournaments.new"})
+@bp.get("/bots/<bot_id>", defaults={"back_endpoint": "results.bots"})
+@bp.get("/builder/bots/<bot_id>", defaults={"back_endpoint": "builder.bots"})
+@bp.get("/<username>/bots/<bot_id>", defaults={"back_endpoint": "results.bots"})
+def select_bot(bot_id, back_endpoint, username=None):
     if not ObjectId.is_valid(bot_id):
         abort(404)
     bot = get_db().bots.find_one({"_id": ObjectId(bot_id)})
     if bot is None:
         abort(404)
-    return render_template("results/bot.html", username=username, bot=bot)
+    return render_template("results/bot.html", bot=bot, back_endpoint=back_endpoint, username=username)
 
 
 @bp.get("/leaderboard")
