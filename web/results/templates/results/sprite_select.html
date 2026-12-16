@@ -1,0 +1,18 @@
+{% extends "results/base.html" %}
+
+{% block content %}
+
+    <section class="rs-page">
+        <div class = "sprite-select">
+            {% for sprite in sprites %}
+                <div class="card">
+                    <label>
+                        <input class="sprite_input" type="radio" name="sprite" value="{{ sprite }}">
+                        <img class="sprite_img" src="{{ url_for('results.static', filename='images/' + sprite + '.png') }}">
+                    </label>
+                </div>
+            {% endfor %}
+        </div>
+    </section>
+
+{% endblock %}
