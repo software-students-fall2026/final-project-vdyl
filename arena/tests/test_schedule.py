@@ -52,6 +52,7 @@ def test_duplicate_bots_are_an_error():
     with pytest.raises(ValueError, match="unique"):
         schedule(["a", "b", "a"], 0)
 
+
 def test_table_is_one_match_with_every_bot():
     assert schedule(FOUR, 42, table=True) == [{"bot_ids": FOUR, "seed": 42}]
 

@@ -12,7 +12,7 @@ def check_bot_ids(bot_ids):
 
 
 def schedule(bot_ids, seed, table=False):
-    """Return one match per pair of bots (seed = tournament seed + pair index), or one match with every bot."""
+    """Return a round robin (one match per pair, seed + pair index) or one table match."""
     check_bot_ids(bot_ids)
     if table:
         if len(bot_ids) > MAX_TABLE:

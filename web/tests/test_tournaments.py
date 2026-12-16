@@ -147,6 +147,7 @@ def test_list_tournaments(client, db, bot_ids):
 def test_list_tournaments_empty(client):
     assert b"No tournaments yet." in client.get("/tournaments").data
 
+
 def test_default_format_is_round_robin(db, bot_ids):
     create_tournament(db, bot_ids)
     assert db.tournaments.find_one()["format"] == "round_robin"

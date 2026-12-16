@@ -159,6 +159,7 @@ def test_engine_error_stops_the_tournament(db, monkeypatch):
     assert db.matches.count_documents({}) == 0
     assert db.ratings.count_documents({}) == 0
 
+
 def table_engine(monkeypatch, chips):
     calls = []
 

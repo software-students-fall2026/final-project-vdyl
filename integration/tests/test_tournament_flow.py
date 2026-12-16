@@ -170,6 +170,7 @@ def test_match_and_replay_pages_show_arena_matches(db, web):
     assert web.get(f"/matches/{match_id}").status_code == 200
     assert web.get(f"/matches/{match_id}/hands/1").status_code == 200
 
+
 def test_six_bot_table_is_played_through_the_real_engine(db):
     bot_ids = add_bots(db, 6)
     doc = {

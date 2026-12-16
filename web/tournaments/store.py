@@ -11,6 +11,7 @@ DEFAULT_HANDS = 200
 MAX_TABLE = 6
 FORMATS = ("round_robin", "table")
 
+
 class TournamentError(ValueError):
     pass
 
@@ -25,8 +26,10 @@ def parse_hands(raw):
     return hands
 
 
-def create_tournament(db, bot_ids, hands_per_match=DEFAULT_HANDS, seed=None, created_by=None, fmt="round_robin"):
-        if fmt not in FORMATS:
+def create_tournament(
+    db, bot_ids, hands_per_match=DEFAULT_HANDS, seed=None, created_by=None, fmt="round_robin"
+):
+    if fmt not in FORMATS:
         raise TournamentError("unknown format")
     unique = list(dict.fromkeys(bot_ids))
     most = MAX_TABLE if fmt == "table" else MAX_BOTS

@@ -34,6 +34,7 @@ def test_replay_missing_hand_and_script(client, league):
     assert response.status_code == 200
     response.close()
 
+
 def test_replay_has_autoplay(client, league):
     page = client.get(f"/matches/{league['m1']}/hands/1")
     assert 'id="replay-play"' in page.get_data(as_text=True)
