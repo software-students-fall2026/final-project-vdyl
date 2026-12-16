@@ -1,11 +1,13 @@
 # Final Project
 
-[![game-engine](https://github.com/software-students-fall2026/final-project-vdyl/actions/workflows/game-engine.yml/badge.svg)](https://github.com/software-students-fall2026/final-project-vdyl/actions/workflows/game-engine.yml) [![web](https://github.com/software-students-fall2026/final-project-vdyl/actions/workflows/web.yml/badge.svg)](https://github.com/software-students-fall2026/final-project-vdyl/actions/workflows/web.yml)
+[![game-engine](https://github.com/software-students-fall2026/final-project-vdyl/actions/workflows/game-engine.yml/badge.svg)](https://github.com/software-students-fall2026/final-project-vdyl/actions/workflows/game-engine.yml) [![web](https://github.com/software-students-fall2026/final-project-vdyl/actions/workflows/web.yml/badge.svg)](https://github.com/software-students-fall2026/final-project-vdyl/actions/workflows/web.yml) [![arena](https://github.com/software-students-fall2026/final-project-vdyl/actions/workflows/arena.yml/badge.svg)](https://github.com/software-students-fall2026/final-project-vdyl/actions/workflows/arena.yml)
 
 Docker Hub:
 [Web](https://hub.docker.com/r/thenice28/poker-game-web)
 [Engine](https://hub.docker.com/r/thenice28/poker-game-engine)
 [Arena](https://hub.docker.com/r/thenice28/poker-arena)
+
+Deployed URL: https://poker.centipedes.me/
 
 A poker bot arena simulator. Each bot plays against other bots, and the results are displayed in a web UI.
 

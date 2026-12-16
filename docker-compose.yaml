@@ -1,8 +1,9 @@
 services:
   web:
     build: web
+    image: thenice28/poker-game-web:latest
     ports:
-      - "3000:3000"
+      - "80:3000"
     environment:
       - MONGO_URI=mongo
       - MONGO_DBNAME=poker_arena
@@ -26,6 +27,7 @@ services:
           target: /app/requirements.txt
   engine:
     build: game-engine
+    image: thenice28/poker-game-engine:latest
     ports:
       - "5001:5001"
     develop:
@@ -44,6 +46,7 @@ services:
 
   arena:
     build: arena
+    image: thenice28/poker-arena:latest
     environment:
       - MONGO_URI=mongodb://mongo:27017
       - MONGO_DBNAME=poker_arena
@@ -68,8 +71,10 @@ services:
     image: mongo:9
     # command: --quiet
     command: ["mongod", "--quiet", "--logpath", "/dev/null"]
+    volumes:
+      - ./db:/data/db
     healthcheck:
       test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
-      interval: 10s
-      timeout: 5s
-      retries: 5
+      interval: 15s
+      timeout: 10s
+      retries: 30
