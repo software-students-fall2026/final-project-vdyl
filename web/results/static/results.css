@@ -81,8 +81,5 @@ body { margin: 0; font-family: Arial, sans-serif; background-color: #e6e6e6; col
 .rs-cards:has(.bot-input:checked) .card:not(:has(.bot-input:checked)) { opacity: 0.5; }
 
 .num-field { box-sizing: border-box; width: 6rem; padding: 0.5rem 0.75rem; font-size: 1rem; color: #111827; background-color: #ffffff; border: 1px solid #d1d5db; border-radius: 0.375rem; }
-<<<<<<< HEAD
-=======
 .button-row { display: flex; align-items: center; }
 .details-button { display: inline-flex; align-items: center; font-size: 25px; font-weight: bold; margin-left: auto; background-color: lightgray; border-radius: 50%; width: 35px; height: 35px; text-decoration: none; justify-content: center;}
->>>>>>> 09efe96 (detail button + bot picker tweak)
