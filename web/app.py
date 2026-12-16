@@ -86,7 +86,7 @@ def create_app(db=None):
                 return redirect(next_url)
             else:
                 return redirect(url_for("home"))
-        
+
         return render_template("results/register.html", next_url=next_url)
 
     @app.route("/login", methods=["GET", "POST"])
@@ -96,7 +96,9 @@ def create_app(db=None):
             username = request.form.get("username", "").strip()
             user = verify_user(db, username, request.form.get("password", ""))
             if user is None:
-                return render_template("results/login.html", error="Wrong username or password.", next_url=next_url)
+                return render_template(
+                    "results/login.html", error="Wrong username or password.", next_url=next_url
+                )
             session["user"] = username
             if next_url:
                 return redirect(next_url)

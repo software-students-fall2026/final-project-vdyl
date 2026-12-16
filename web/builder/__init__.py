@@ -18,13 +18,26 @@ def get_db():
 
 def render_bot_form(form, error=None):
     chart = radar(form_sliders(form))
-    sprites = ["sprite1.png", "sprite2.png", "sprite3.png", "sprite4.png", "sprite5.png", "sprite6.png", "sprite7.png", "sprite8.png"]
-    return render_template("builder/new_bot.html", form=form, error=error, sliders=SLIDERS, chart=chart, sprites=sprites)
+    sprites = [
+        "sprite1.png",
+        "sprite2.png",
+        "sprite3.png",
+        "sprite4.png",
+        "sprite5.png",
+        "sprite6.png",
+        "sprite7.png",
+        "sprite8.png",
+    ]
+    return render_template(
+        "builder/new_bot.html", form=form, error=error, sliders=SLIDERS, chart=chart, sprites=sprites
+    )
 
 
 @bp.get("/builder")
 def bots():
-    return render_template("builder/bots.html", bots = list(get_db().bots.find({"owner": {"$ne": None}}).sort("name", 1)))
+    return render_template(
+        "builder/bots.html", bots=list(get_db().bots.find({"owner": {"$ne": None}}).sort("name", 1))
+    )
 
 
 @bp.get("/builder/mine")

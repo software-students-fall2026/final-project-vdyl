@@ -26,7 +26,7 @@ def bots(username=None):
     if username is not None:
         if session.get("user") != username:
             abort(404)
-    
+
     if username:
         bots = list(get_db().bots.find({"owner": username}))
     else:
