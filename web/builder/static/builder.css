@@ -5,3 +5,8 @@
 .bb-slider input { width: 100%; accent-color: #8a9e7a; }
 .bb-hints { display: flex; justify-content: space-between; font-size: 13px; color: #666; }
 .bb-error { padding: 12px 16px; border-radius: 4px; background: #fdecea; color: #c62828; text-align: center; }
+.bb-radar { display: block; width: 100%; max-width: 360px; margin: 0 auto 24px; overflow: visible; }
+.bb-radar-ring { fill: none; stroke: #e6e6e6; }
+.bb-radar-axis { stroke: #ccc; }
+.bb-radar-label { fill: #666; font: 12px Arial, Helvetica, sans-serif; }
+.bb-radar-shape { fill: rgba(138, 158, 122, 0.35); stroke: #4f5b45; stroke-width: 2; stroke-linejoin: round; }
