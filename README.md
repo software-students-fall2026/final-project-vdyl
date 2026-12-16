@@ -77,6 +77,8 @@ black --check .
 pylint app.py engine tests
 ```
 
+CI runs all three on every push and pull request to `main`, then builds the image and pushes it to Docker Hub on merge.
+
 ## Subsystem 2: Web app
 
 A Flask app (`web/`) on top of MongoDB. Live at https://poker.centipedes.me/.
@@ -143,4 +145,3 @@ MongoDB 9, started by docker compose, with its data kept in `./db`. Collections:
 | `ratings` | each bot's Elo | `_id` (the bot id), `elo`, `matches_played`, `updated_at` |
 
 
-CI runs all three on every push and pull request to `main`, then builds the image and pushes it to Docker Hub on merge.
