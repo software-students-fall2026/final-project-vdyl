@@ -1,4 +1,4 @@
-# Final Project
+# Poker Bot Arena
 
 [![game-engine](https://github.com/software-students-fall2026/final-project-vdyl/actions/workflows/game-engine.yml/badge.svg)](https://github.com/software-students-fall2026/final-project-vdyl/actions/workflows/game-engine.yml) [![web](https://github.com/software-students-fall2026/final-project-vdyl/actions/workflows/web.yml/badge.svg)](https://github.com/software-students-fall2026/final-project-vdyl/actions/workflows/web.yml) [![arena](https://github.com/software-students-fall2026/final-project-vdyl/actions/workflows/arena.yml/badge.svg)](https://github.com/software-students-fall2026/final-project-vdyl/actions/workflows/arena.yml)
 
@@ -142,6 +142,5 @@ MongoDB 9, started by docker compose, with its data kept in `./db`. Collections:
 | `hands` | sample hands for the replay viewer | `match_id`, `hand_no`, `button`, `hole_cards`, `board`, `actions`, `winners` |
 | `ratings` | each bot's Elo | `_id` (the bot id), `elo`, `matches_played`, `updated_at` |
 
-## 
 
 CI runs all three on every push and pull request to `main`, then builds the image and pushes it to Docker Hub on merge.
