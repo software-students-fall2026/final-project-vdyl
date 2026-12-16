@@ -99,7 +99,7 @@ def test_recent_tournaments_newest_first(db, bot_ids):
 def test_new_requires_login(client):
     response = client.get("/tournaments/new")
     assert response.status_code == 302
-    assert response.headers["Location"].endswith("/login")
+    assert response.headers["Location"].startswith("/login")
 
 
 def test_new_lists_bots(client, bot_ids):

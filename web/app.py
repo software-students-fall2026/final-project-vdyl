@@ -84,8 +84,7 @@ def create_app(db=None):
             session["user"] = username
             if next_url:
                 return redirect(next_url)
-            else:
-                return redirect(url_for("home"))
+            return redirect(url_for("home"))
 
         return render_template("results/register.html", next_url=next_url)
 
@@ -102,8 +101,7 @@ def create_app(db=None):
             session["user"] = username
             if next_url:
                 return redirect(next_url)
-            else:
-                return redirect(url_for("home"))
+            return redirect(url_for("home"))
         return render_template("results/login.html", next_url=next_url)
 
     @app.route("/logout")

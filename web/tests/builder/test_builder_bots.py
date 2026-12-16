@@ -91,7 +91,7 @@ def test_building_requires_login(db):
     guest = create_app(db).test_client()
     for response in [guest.get("/builder/new"), guest.post("/builder/new", data=form())]:
         assert response.status_code == 302
-        assert response.headers["Location"].endswith("/login")
+        assert response.headers["Location"].startswith("/login")
     assert db.bots.count_documents({"owner": "tester"}) == 0
 
 
